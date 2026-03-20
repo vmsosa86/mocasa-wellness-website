@@ -61,6 +61,27 @@ h3 {
     color 180ms ease;
 }
 
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 9999px;
+  padding: 0.65rem 1rem;
+  color: var(--color-brand-dark);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.nav-link:hover {
+  background: var(--color-brand-soft);
+}
+
+.nav-link-active {
+  background: rgba(45, 108, 192, 0.12);
+}
+
 .button-primary {
   background: var(--color-brand);
   color: #ffffff;

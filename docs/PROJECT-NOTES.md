@@ -7,6 +7,7 @@ This folder contains a new standalone `Next.js` rebuild for the public `mocasawc
 Current implementation:
 
 - Custom one-page homepage
+- First-pass About page
 - New visual direction aligned to the current Mocasa brand colors
 - Structured local content source
 - Sanity-ready schema stubs for future CMS editing
@@ -31,9 +32,15 @@ Current implementation:
   - featured program section
   - FAQ section
   - CTA/contact section
+- New About page added with:
+  - cleaner practice overview
+  - structured provider/team summaries
+  - clinical research section
+  - improved page hierarchy versus the live site
 - Theme updated to use the current blue/cyan/white Mocasa palette
 - Live Mocasa logo URL added into the header
 - Live Booksy URL added as the main booking CTA
+- Vercel deployment doc and base `vercel.json` added
 - Metadata updated for Mocasa Wellness Center
 - `npm run lint` passed
 - `npm run build` passed
@@ -63,10 +70,11 @@ Current implementation:
    - business hours
 2. Finalize service list and treatment categories.
 3. Replace placeholder copy with approved brand messaging.
-4. Add dedicated pages for key services.
-5. Add local SEO content for Miami-focused queries.
-6. Connect Sanity for ongoing edits.
-7. Add forms, analytics, and conversion tracking.
+4. Finalize and fact-check the About page bios and research positioning.
+5. Add dedicated pages for key services.
+6. Add local SEO content for Miami-focused queries.
+7. Connect Sanity for ongoing edits.
+8. Add forms, analytics, and conversion tracking.
 
 ## Suggested content collections for Sanity
 

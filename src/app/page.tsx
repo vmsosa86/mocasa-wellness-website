@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { siteContent } from "@/content/site";
 
 export default function Home() {
@@ -12,14 +13,16 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12">
           <header className="flex flex-col gap-6 border-b border-[var(--color-line)] pb-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
-              <Image
-                src={brand.logoUrl}
-                alt={`${brand.name} logo`}
-                width={329}
-                height={85}
-                priority
-                className="h-16 w-auto sm:h-20"
-              />
+              <Link href="/" aria-label={brand.name}>
+                <Image
+                  src={brand.logoUrl}
+                  alt={`${brand.name} logo`}
+                  width={329}
+                  height={85}
+                  priority
+                  className="h-16 w-auto sm:h-20"
+                />
+              </Link>
               <div>
                 <p className="text-sm uppercase tracking-[0.35em] text-[var(--color-brand)]">
                   {brand.name}
@@ -29,7 +32,10 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-col gap-3 text-sm sm:flex-row">
+            <div className="flex flex-col gap-3 text-sm sm:flex-row sm:items-center">
+              <Link className="nav-link" href="/about">
+                About
+              </Link>
               <a className="button-secondary" href={brand.phoneHref}>
                 Call {brand.phoneDisplay}
               </a>

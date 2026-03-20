@@ -113,6 +113,92 @@ export const siteContent = {
   ],
 } as const;
 
+export const aboutContent = {
+  hero: {
+    eyebrow: "About Mocasa",
+    title: "Wellness, aesthetics, and clinical research presented with more clarity.",
+    body: "The live About page contains valuable team and research information, but it is crowded and inconsistent. This version starts separating the brand story, providers, and clinical research into clearer sections.",
+  },
+  highlights: [
+    "Separates the brand story from long raw resume-style text",
+    "Keeps the clinical research angle without letting it overwhelm the page",
+    "Creates a cleaner base for provider photos, bios, and credentials",
+  ],
+  overview:
+    "Mocasa Wellness Center presents itself as both a wellness and aesthetics destination and a clinical research facility. The rebuilt About page should keep both identities visible, while making them easier to understand for a first-time visitor. Instead of one long mixed page, the new structure introduces the practice, highlights the provider team, and explains research participation in a more organized way.",
+  pillars: [
+    {
+      title: "Patient-centered wellness",
+      body: "The main public-facing story should focus on aesthetic care, wellness services, and a more polished in-person experience for patients in Miami.",
+    },
+    {
+      title: "Medical credibility",
+      body: "Provider credentials, certifications, and years of experience should support trust without turning the page into a long CV dump.",
+    },
+    {
+      title: "Clinical research capability",
+      body: "Research is part of the brand and should remain visible, but likely belongs in a dedicated section or secondary page for better clarity.",
+    },
+  ],
+  team: [
+    {
+      name: "Lisbeth Sanchez",
+      role: "President, CRC, RPT",
+      summary:
+        "Founder of Mocasa Wellness Center with clinical research experience and Good Clinical Practice certification, positioned on the live site as part of the leadership team behind the center’s medical and research operations.",
+    },
+    {
+      name: "Dr. Armando Perez",
+      role: "Medical Director, MD",
+      summary:
+        "Medical director with decades of medical experience and extensive clinical research background, including anti-aging medicine and aesthetic-related certifications referenced on the live site.",
+    },
+    {
+      name: "Jesse Z. Shaw",
+      role: "DO",
+      summary:
+        "Orthopedic surgeon with pain-management-related experience and research credentials, included on the current site as part of the physician team supporting Mocasa.",
+    },
+    {
+      name: "Felix M. Ramirez",
+      role: "DO",
+      summary:
+        "Osteopathic physician specializing in pain management and anesthesiology, represented on the current site as part of Mocasa’s broader medical and research network.",
+    },
+    {
+      name: "Lisandy Aleman",
+      role: "ARNP",
+      summary:
+        "Nurse practitioner listed with orthopedic, pain management, family medicine, and research-related credentials on the current About page.",
+    },
+    {
+      name: "Dayami Venereo",
+      role: "Board-Certified FNP, ARNP",
+      summary:
+        "Cosmetic nurse practitioner presented on the live site with aesthetic treatment experience including injectables, laser-based procedures, facial rejuvenation, and related patient care.",
+    },
+    {
+      name: "Jessika Sosa",
+      role: "CRC, RN",
+      summary:
+        "Clinical research coordinator and registered nurse featured on the current site as part of the research operations and patient care support team.",
+    },
+    {
+      name: "Yolanda Abreu",
+      role: "Esthetician And Laser Technician",
+      summary:
+        "Licensed esthetician and laser technician focused on skincare services and personalized facial treatments, positioned on the current site as part of the aesthetic side of the brand.",
+    },
+  ],
+  researchIntro:
+    "The live About page emphasizes Mocasa’s role as a clinical research facility supporting the medical device, biotechnology, and pharmaceutical industries. That can remain part of the brand narrative, but it should be presented with cleaner copy and a dedicated content strategy.",
+  researchPoints: [
+    "Use a separate research section to explain participation, certifications, and study capability in a way that does not distract from core med spa conversion paths.",
+    "Keep research credibility visible through certifications and physician qualifications, but edit raw CV language into shorter, web-friendly summaries.",
+    "If research remains important strategically, it likely deserves its own landing page linked from About rather than occupying most of the About page itself.",
+  ],
+} as const;
+
 export const sanityCollections = [
   "siteSettings",
   "service",
