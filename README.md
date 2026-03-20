@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mocasa Wellness Center
 
-## Getting Started
+Fresh `Next.js` rebuild for the public `mocasawc.com` site.
 
-First, run the development server:
+## Current state
+
+- New standalone app in its own folder
+- Replaced the default starter page with a branded wellness-center homepage
+- Updated the design system to match the current live Mocasa brand colors
+- Uses the live Mocasa logo and Booksy booking URL as the current brand reference
+- Added structured local content in `src/content/site.ts`
+- Added `Sanity`-ready schema stubs in `src/sanity/schemaTypes`
+
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Important files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`: homepage
+- `src/app/globals.css`: site theme and reusable visual styles
+- `src/content/site.ts`: structured content source for services, FAQs, and CTAs
+- `src/sanity/schemaTypes`: starter collections for moving content into Sanity
 
-## Learn More
+## Next steps
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add real photography, provider details, and approved brand copy.
+2. Add dedicated service pages and local SEO pages.
+3. Install and wire Sanity Studio when you are ready for non-developer editing.
+4. Replace remote logo usage with a local asset once a final source file is available.
