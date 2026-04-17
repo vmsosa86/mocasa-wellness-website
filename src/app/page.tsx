@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { siteContent, fullMenu } from "@/content/site";
 import { BeforeAndAfterSlider } from "@/components/BeforeAndAfterSlider";
+import { Header } from "@/components/Header";
+import { MobileFooterCTA } from "@/components/MobileFooterCTA";
 
 export default function Home() {
   const {
@@ -20,51 +21,17 @@ export default function Home() {
 
   return (
     <main className="bg-[var(--color-page)] text-[var(--color-text)]">
-      <div className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-white/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-6 py-4 sm:px-8 lg:px-12">
-          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <Link href="/" aria-label={brand.name}>
-                <Image
-                  src={brand.logoUrl}
-                  alt={`${brand.name} logo`}
-                  width={1024}
-                  height={1024}
-                  priority
-                  className="h-28 w-auto sm:h-36"
-                />
-              </Link>
-              <div className="hidden md:block">
-                <p className="sr-only">{brand.name}</p>
-                <p className="max-w-xs text-sm leading-6 text-[var(--color-muted)]">
-                  {brand.tagline}
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-3 text-sm sm:items-center">
-              <Link className="nav-link" href="/about">
-                About
-              </Link>
-              <a className="button-secondary" href={brand.phoneHref}>
-                Call {brand.phoneDisplay}
-              </a>
-              <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-                Book
-              </a>
-            </div>
-          </header>
-        </div>
-      </div>
+      <Header activePage="home" brand={brand} />
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(24,181,232,0.18),_transparent_32%),radial-gradient(circle_at_85%_15%,_rgba(45,108,192,0.16),_transparent_28%),linear-gradient(180deg,_#f6fbff_0%,_#edf6ff_48%,_#ffffff_100%)]" />
         <div className="relative mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-12">
           <div className="grid gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
             <div>
-              <p className="text-sm uppercase tracking-[0.28em] text-[var(--color-accent-strong)]">
+              <p className="text-sm uppercase tracking-[0.12em] text-[var(--color-accent-strong)]">
                 {hero.eyebrow}
               </p>
-              <h1 className="mt-5 max-w-4xl text-5xl leading-[0.96] tracking-[-0.03em] text-[var(--color-brand-dark)] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-5 max-w-4xl text-5xl leading-[1.02] tracking-[-0.03em] text-[var(--color-brand-dark)] sm:text-6xl lg:text-7xl">
                 {hero.title}
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--color-muted)] sm:text-xl">
@@ -73,10 +40,10 @@ export default function Home() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-                  Start with booking
+                  Book Your Free Consultation
                 </a>
                 <a className="button-secondary" href="#services">
-                  Explore services
+                  Explore Services
                 </a>
               </div>
 
@@ -106,7 +73,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="relative -mt-12 mx-4 sm:-mt-16 sm:mx-10 rounded-[1.7rem] border border-[var(--color-line)] bg-white/95 p-5 shadow-[0_24px_60px_rgba(45,108,192,0.18)] backdrop-blur z-10">
-                  <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-brand)]">
+                  <p className="text-sm uppercase tracking-[0.12em] text-[var(--color-brand)]">
                     Our Commitment
                   </p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -175,12 +142,10 @@ export default function Home() {
         </div>
       </section>
 
-
-
       <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-8 lg:px-12 lg:pb-24">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="section-heading">
-            <p className="section-kicker">Visual Trust</p>
+            <p className="section-kicker">Patient Stories</p>
             <h2 className="section-title !max-w-none">{visualShowcase.title}</h2>
             <p className="section-copy">{visualShowcase.body}</p>
             <div className="mt-8 grid gap-4">
@@ -189,8 +154,8 @@ export default function Home() {
                   key={item.quote}
                   className="rounded-[1.5rem] border border-[var(--color-line)] bg-white p-5 shadow-[0_16px_40px_rgba(45,108,192,0.06)]"
                 >
-                  <p className="text-base leading-8 text-[var(--color-text)]">“{item.quote}”</p>
-                  <p className="mt-3 text-sm uppercase tracking-[0.18em] text-[var(--color-brand)]">
+                  <p className="text-base leading-8 text-[var(--color-text)]">"{item.quote}"</p>
+                  <p className="mt-3 text-sm uppercase tracking-[0.1em] text-[var(--color-brand)]">
                     {item.author}
                   </p>
                 </article>
@@ -198,32 +163,29 @@ export default function Home() {
             </div>
           </div>
           <div className="grid gap-4 md:grid-cols-[1.05fr_0.95fr]">
-            <div className="overflow-hidden rounded-[2rem] border border-[var(--color-line)] bg-white shadow-[0_24px_60px_rgba(24,181,232,0.12)]">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-[var(--color-line)] bg-white shadow-[0_24px_60px_rgba(24,181,232,0.12)]">
               <Image
-                src="/photos/fillers-provider.jpg"
+                src="/photos/provider-fillers.jpg"
                 alt="Mocasa provider presenting dermal filler treatments inside the clinic"
-                width={2200}
-                height={1467}
-                className="h-full w-full object-cover"
+                fill
+                className="object-cover"
               />
             </div>
             <div className="grid gap-4">
-              <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_20px_50px_rgba(45,108,192,0.1)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_20px_50px_rgba(45,108,192,0.1)]">
                 <Image
                   src="/photos/neuromodulators-provider.jpg"
                   alt="Provider showing neuromodulator treatment products"
-                  width={2200}
-                  height={1467}
-                  className="h-full w-full object-cover"
+                  fill
+                  className="object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_20px_50px_rgba(45,108,192,0.1)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_20px_50px_rgba(45,108,192,0.1)]">
                 <Image
                   src="/photos/iv-therapy.jpg"
                   alt="IV therapy setup and provider at Mocasa Wellness Center"
-                  width={2200}
-                  height={1467}
-                  className="h-full w-full object-cover"
+                  fill
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -239,7 +201,7 @@ export default function Home() {
               See the transformative results from our customized aesthetic treatments.
             </p>
         </div>
-        <BeforeAndAfterSlider 
+        <BeforeAndAfterSlider
           photos={[
             { src: "cheek-fillers.jpg", label: "Cheek Fillers" },
             { src: "cheek-fillers2.jpg", label: "Cheek Fillers" },
@@ -279,6 +241,11 @@ export default function Home() {
             <p className="section-copy">
               We prioritize your comfort, ensuring you understand every step of your tailored aesthetic or wellness treatment plan.
             </p>
+            <div className="mt-8">
+              <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
+                Start My Treatment Plan
+              </a>
+            </div>
           </div>
           <div className="space-y-5">
             {process.map((item) => (
@@ -352,7 +319,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Full Menu Section */}
       <section id="full-menu" className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="section-heading mb-12">
           <p className="section-kicker">Full Menu</p>
@@ -407,7 +373,7 @@ export default function Home() {
           </div>
           <div className="mt-8 flex flex-col gap-3 lg:mt-0">
             <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-              Book with Mocasa
+              Book Today — Same Week Availability
             </a>
             <a className="button-secondary" href={brand.phoneHref}>
               Call {brand.phoneDisplay}
@@ -419,10 +385,19 @@ export default function Home() {
       <footer className="border-t border-[var(--color-line)] bg-[var(--color-surface)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           <div className="flex items-center gap-4">
-            <Image src={brand.logoUrl} alt={`${brand.name} logo`} width={1024} height={1024} className="h-20 w-auto" />
+            <Image src={brand.logoUrl} alt={`${brand.name} logo`} width={1024} height={1024} className="h-14 w-auto" />
             <div>
               <p className="text-sm font-semibold text-[var(--color-brand-dark)]">{brand.name}</p>
               <p className="text-sm text-[var(--color-muted)]">{brand.address}</p>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">{brand.hours}</p>
+              <a
+                href={brand.mapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 inline-block text-xs text-[var(--color-brand)] underline underline-offset-2"
+              >
+                Get directions →
+              </a>
             </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -436,16 +411,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line)] bg-white/95 p-3 shadow-[0_-12px_30px_rgba(45,108,192,0.08)] backdrop-blur md:hidden">
-        <div className="mx-auto flex max-w-7xl gap-3">
-          <a className="button-secondary flex-1" href={brand.phoneHref}>
-            Call
-          </a>
-          <a className="button-primary flex-1" href={brand.bookingHref} target="_blank" rel="noreferrer">
-            Book
-          </a>
-        </div>
-      </div>
+      <MobileFooterCTA brand={brand} />
     </main>
   );
 }

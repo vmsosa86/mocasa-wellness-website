@@ -1,51 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
 import { aboutContent, siteContent } from "@/content/site";
+import { Header } from "@/components/Header";
+import { MobileFooterCTA } from "@/components/MobileFooterCTA";
+
+export const metadata = {
+  title: "About",
+  description:
+    "Meet the board-certified physicians and nurse practitioners behind Mocasa Wellness Center in Miami. Learn about our team, our approach to aesthetic care, and our clinical research capabilities.",
+};
 
 export default function AboutPage() {
   const { brand } = siteContent;
 
   return (
     <main className="bg-[var(--color-page)] text-[var(--color-text)]">
-      <div className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-white/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-6 py-4 sm:px-8 lg:px-12">
-          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
-              <Link href="/" aria-label={brand.name}>
-                <Image
-                  src={brand.logoUrl}
-                  alt={`${brand.name} logo`}
-                  width={1024}
-                  height={1024}
-                  priority
-                  className="h-28 w-auto sm:h-36"
-                />
-              </Link>
-              <div className="hidden md:block">
-                <p className="sr-only">{brand.name}</p>
-                <p className="max-w-xs text-sm leading-6 text-[var(--color-muted)]">
-                  {brand.tagline}
-                </p>
-              </div>
-            </div>
-
-            <nav className="flex flex-wrap items-center gap-3 text-sm">
-              <Link className="nav-link" href="/">
-                Home
-              </Link>
-              <Link className="nav-link nav-link-active" href="/about">
-                About
-              </Link>
-              <a className="button-secondary" href={brand.phoneHref}>
-                Call {brand.phoneDisplay}
-              </a>
-              <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-                Book
-              </a>
-            </nav>
-          </header>
-        </div>
-      </div>
+      <Header activePage="about" brand={brand} />
 
       <section className="relative overflow-hidden border-b border-[var(--color-line)] bg-[linear-gradient(180deg,_#f6fbff_0%,_#edf6ff_48%,_#ffffff_100%)]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(24,181,232,0.14),_transparent_30%),radial-gradient(circle_at_85%_12%,_rgba(45,108,192,0.12),_transparent_26%)]" />
@@ -56,13 +25,12 @@ export default function AboutPage() {
               <h1 className="section-title !max-w-none">{aboutContent.hero.title}</h1>
               <p className="section-copy">{aboutContent.hero.body}</p>
             </div>
-            <div className="overflow-hidden rounded-[2rem] border border-[var(--color-line)] bg-white shadow-[0_26px_70px_rgba(45,108,192,0.12)]">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] border border-[var(--color-line)] bg-white shadow-[0_26px_70px_rgba(45,108,192,0.12)]">
               <Image
-                src="/photos/team-group.jpg"
-                alt="Mocasa Wellness Center team inside the office"
-                width={2200}
-                height={1467}
-                className="h-auto w-full"
+                src="/photos/team-logo-wall.jpg"
+                alt="Mocasa Wellness Center team in front of clinic logo wall"
+                fill
+                className="object-cover object-top"
               />
             </div>
           </div>
@@ -72,7 +40,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
         <div className="section-heading">
           <p className="section-kicker">Practice Overview</p>
-          <h2 className="section-title">A clearer story for the wellness center.</h2>
+          <h2 className="section-title">Aesthetic care, wellness, and medical expertise — all in one place.</h2>
           <p className="section-copy">{aboutContent.overview}</p>
         </div>
 
@@ -103,11 +71,10 @@ export default function AboutPage() {
       <section className="border-y border-[var(--color-line)] bg-[var(--color-brand-soft)]/55">
         <div className="mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-12 lg:py-24">
           <div className="section-heading">
-            <p className="section-kicker">Providers And Team</p>
-            <h2 className="section-title !max-w-none">The people currently represented on the live About page.</h2>
+            <p className="section-kicker">Providers & Team</p>
+            <h2 className="section-title !max-w-none">Meet Our Team</h2>
             <p className="section-copy">
-              This is the first-pass structured version of the provider and leadership content from
-              the current website. It should be edited for accuracy before launch.
+              Our physicians, nurse practitioners, and licensed specialists bring decades of combined experience and a shared commitment to safe, results-driven care.
             </p>
           </div>
 
@@ -117,7 +84,7 @@ export default function AboutPage() {
                 key={member.name}
                 className="rounded-[1.75rem] border border-[var(--color-line)] bg-white p-7 shadow-[0_16px_40px_rgba(45,108,192,0.08)]"
               >
-                <p className="text-sm uppercase tracking-[0.22em] text-[var(--color-accent-strong)]">
+                <p className="text-sm uppercase tracking-[0.12em] text-[var(--color-accent-strong)]">
                   {member.role}
                 </p>
                 <h3 className="mt-3 font-display text-3xl text-[var(--color-brand-dark)]">
@@ -131,31 +98,28 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
               <Image
-                src="/photos/fillers-provider.jpg"
-                alt="Provider presenting filler treatments in a treatment room"
-                width={2200}
-                height={1467}
-                className="h-full w-full object-cover"
+                src="/photos/provider-neuromodulators.jpg"
+                alt="Mocasa provider holding neuromodulator treatment products"
+                fill
+                className="object-cover object-top"
               />
             </div>
-            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
               <Image
                 src="/photos/provider-skincare-1.jpg"
-                alt="Provider with skincare treatment products at Mocasa"
-                width={1467}
-                height={2200}
-                className="h-full w-full object-cover"
+                alt="Provider with SkinCeuticals skincare products at Mocasa"
+                fill
+                className="object-cover object-top"
               />
             </div>
-            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
               <Image
                 src="/photos/provider-skincare-2.jpg"
                 alt="Provider presenting skincare treatment options at Mocasa"
-                width={1467}
-                height={2200}
-                className="h-full w-full object-cover"
+                fill
+                className="object-cover object-top"
               />
             </div>
           </div>
@@ -167,7 +131,7 @@ export default function AboutPage() {
           <div className="section-heading">
             <p className="section-kicker">Clinical Research</p>
             <h2 className="section-title !max-w-none">
-              Research should be presented as a dedicated capability, not mixed into every bio.
+              A recognized clinical research facility.
             </h2>
             <p className="section-copy">{aboutContent.researchIntro}</p>
           </div>
@@ -188,16 +152,24 @@ export default function AboutPage() {
         <div className="rounded-[2rem] border border-[var(--color-line-strong)] bg-[linear-gradient(135deg,_rgba(45,108,192,0.12),_rgba(24,181,232,0.08))] p-8 sm:p-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10">
           <div>
             <p className="section-kicker">Visit Mocasa</p>
-            <h2 className="section-title !max-w-none">Use this page as the base for the final About experience.</h2>
+            <h2 className="section-title !max-w-none">Come experience Mocasa for yourself.</h2>
             <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
-              Next iteration should add provider photos, final approved bios, business hours, and a
-              separate clinical research page if you want that positioned as a distinct service line.
+              Whether you're ready to book a treatment or just exploring your options, our bilingual team is here to help. Walk-in consultations welcome — or schedule your appointment through Booksy.
             </p>
             <p className="mt-5 text-sm text-[var(--color-brand)]">{brand.address}</p>
+            <p className="mt-1 text-sm text-[var(--color-muted)]">{brand.hours}</p>
+            <a
+              href={brand.mapsHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-block text-xs text-[var(--color-brand)] underline underline-offset-2"
+            >
+              Get directions →
+            </a>
           </div>
           <div className="mt-8 flex flex-col gap-3 lg:mt-0">
             <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-              Book consultation
+              Book a Consultation
             </a>
             <a className="button-secondary" href={brand.phoneHref}>
               Call {brand.phoneDisplay}
@@ -206,16 +178,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line)] bg-white/95 p-3 shadow-[0_-12px_30px_rgba(45,108,192,0.08)] backdrop-blur md:hidden">
-        <div className="mx-auto flex max-w-7xl gap-3">
-          <a className="button-secondary flex-1" href={brand.phoneHref}>
-            Call
-          </a>
-          <a className="button-primary flex-1" href={brand.bookingHref} target="_blank" rel="noreferrer">
-            Book
-          </a>
-        </div>
-      </div>
+      <MobileFooterCTA brand={brand} />
     </main>
   );
 }

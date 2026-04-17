@@ -141,7 +141,7 @@ main {
 .section-kicker {
   font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.12em;
   color: var(--color-brand);
 }
 
@@ -149,7 +149,7 @@ main {
   margin-top: 1rem;
   max-width: 14ch;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 0.98;
+  line-height: 1.05;
   color: var(--color-brand-dark);
 }
 

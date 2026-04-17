@@ -8,6 +8,9 @@ export const siteContent = {
       "https://booksy.com/en-us/860856_mocasa-wellness-center_aesthetic-medicine_15889_miami",
     logoUrl: "/Logo.png",
     address: "330 SW 27th Ave, Suite 506, Miami, FL 33135",
+    hours: "Mon–Fri 9am–6pm · Sat 10am–4pm",
+    mapsHref:
+      "https://www.google.com/maps/search/?api=1&query=330+SW+27th+Ave+Suite+506+Miami+FL+33135",
   },
   hero: {
     eyebrow: "Miami wellness, aesthetics, and skin renewal",
@@ -145,28 +148,28 @@ export const siteContent = {
 export const aboutContent = {
   hero: {
     eyebrow: "About Mocasa",
-    title: "Wellness, aesthetics, and clinical research presented with more clarity.",
-    body: "The live About page contains valuable team and research information, but it is crowded and inconsistent. This version starts separating the brand story, providers, and clinical research into clearer sections.",
+    title: "Where Miami's finest aesthetic care and medical expertise come together.",
+    body: "Mocasa Wellness Center is more than a med spa — it's a destination for transformation. Our board-certified team of physicians, nurse practitioners, and licensed specialists offers a full range of aesthetic, wellness, and clinical services under one roof in Miami.",
   },
   highlights: [
-    "Separates the brand story from long raw resume-style text",
-    "Keeps the clinical research angle without letting it overwhelm the page",
-    "Creates a cleaner base for provider photos, bios, and credentials",
+    "Led by physicians and certified nurse practitioners with decades of combined experience",
+    "Comprehensive care spanning aesthetics, body wellness, and medical weight management",
+    "Bilingual English and Spanish support for all Miami patients",
   ],
   overview:
-    "Mocasa Wellness Center presents itself as both a wellness and aesthetics destination and a clinical research facility. The rebuilt About page should keep both identities visible, while making them easier to understand for a first-time visitor. Instead of one long mixed page, the new structure introduces the practice, highlights the provider team, and explains research participation in a more organized way.",
+    "Mocasa Wellness Center was founded with a simple belief: exceptional aesthetic and wellness care should feel personal, safe, and results-driven. Located in Miami's vibrant medical district, we offer a full spectrum of treatments — from advanced injectables and laser therapies to medical weight loss programs and IV vitamin therapy — all delivered by a trusted team of physicians and certified specialists.",
   pillars: [
     {
       title: "Patient-centered wellness",
-      body: "The main public-facing story should focus on aesthetic care, wellness services, and a more polished in-person experience for patients in Miami.",
+      body: "Every treatment plan at Mocasa starts with a comprehensive consultation. We take the time to understand your goals and medical history before recommending any procedure.",
     },
     {
       title: "Medical credibility",
-      body: "Provider credentials, certifications, and years of experience should support trust without turning the page into a long CV dump.",
+      body: "Our providers are board-certified physicians, nurse practitioners, and licensed specialists with verified credentials and deep expertise in aesthetic medicine.",
     },
     {
       title: "Clinical research capability",
-      body: "Research is part of the brand and should remain visible, but likely belongs in a dedicated section or secondary page for better clarity.",
+      body: "Mocasa also operates as a qualified clinical research facility, supporting device and pharmaceutical studies with GCP-certified staff and physician oversight.",
     },
   ],
   team: [
@@ -174,57 +177,57 @@ export const aboutContent = {
       name: "Lisbeth Sanchez",
       role: "President, CRC, RPT",
       summary:
-        "Founder of Mocasa Wellness Center with clinical research experience and Good Clinical Practice certification, positioned on the live site as part of the leadership team behind the center’s medical and research operations.",
+        "Lisbeth is the founder of Mocasa Wellness Center and the driving force behind our patient-first philosophy. With Good Clinical Practice certification and deep roots in clinical research, she built Mocasa to bring world-class aesthetic and wellness care to Miami.",
     },
     {
       name: "Dr. Armando Perez",
       role: "Medical Director, MD",
       summary:
-        "Medical director with decades of medical experience and extensive clinical research background, including anti-aging medicine and aesthetic-related certifications referenced on the live site.",
+        "Dr. Perez brings decades of medical experience to every patient interaction as Mocasa’s Medical Director. His extensive background in anti-aging medicine and aesthetic treatments ensures the highest standard of clinical care at every visit.",
     },
     {
       name: "Jesse Z. Shaw",
       role: "DO",
       summary:
-        "Orthopedic surgeon with pain-management-related experience and research credentials, included on the current site as part of the physician team supporting Mocasa.",
+        "Dr. Shaw is an orthopedic surgeon with specialized expertise in pain management and clinical research. His medical precision and research credentials strengthen Mocasa’s ability to deliver safe, effective outcomes for every patient.",
     },
     {
       name: "Felix M. Ramirez",
       role: "DO",
       summary:
-        "Osteopathic physician specializing in pain management and anesthesiology, represented on the current site as part of Mocasa’s broader medical and research network.",
+        "Dr. Ramirez is an osteopathic physician specializing in pain management and anesthesiology. His expertise supports Mocasa’s comprehensive approach to patient wellness and comfort during procedures.",
     },
     {
       name: "Lisandy Aleman",
       role: "ARNP",
       summary:
-        "Nurse practitioner listed with orthopedic, pain management, family medicine, and research-related credentials on the current About page.",
+        "Lisandy is a nurse practitioner with broad experience in orthopedics, pain management, and family medicine. Her well-rounded clinical background means she can support patients across a wide range of wellness and aesthetic goals.",
     },
     {
       name: "Dayami Venereo",
       role: "Board-Certified FNP, ARNP",
       summary:
-        "Cosmetic nurse practitioner presented on the live site with aesthetic treatment experience including injectables, laser-based procedures, facial rejuvenation, and related patient care.",
+        "Dayami is a board-certified family nurse practitioner specializing in cosmetic aesthetics. She is known for her precise technique with injectables and laser treatments and her ability to create natural, beautiful results that complement each patient’s unique features.",
     },
     {
       name: "Jessika Sosa",
       role: "CRC, RN",
       summary:
-        "Clinical research coordinator and registered nurse featured on the current site as part of the research operations and patient care support team.",
+        "Jessika is a registered nurse and clinical research coordinator who brings both clinical expertise and compassionate patient care to every interaction. Her dual role ensures Mocasa’s treatments meet the highest safety and effectiveness standards.",
     },
     {
       name: "Yolanda Abreu",
-      role: "Esthetician And Laser Technician",
+      role: "Esthetician & Laser Technician",
       summary:
-        "Licensed esthetician and laser technician focused on skincare services and personalized facial treatments, positioned on the current site as part of the aesthetic side of the brand.",
+        "Yolanda is a licensed esthetician and laser technician with a passion for healthy, radiant skin. She specializes in personalized facial treatments and advanced laser therapies, helping patients achieve their best complexion.",
     },
   ],
   researchIntro:
-    "The live About page emphasizes Mocasa’s role as a clinical research facility supporting the medical device, biotechnology, and pharmaceutical industries. That can remain part of the brand narrative, but it should be presented with cleaner copy and a dedicated content strategy.",
+    "Mocasa Wellness Center also operates as an active clinical research facility, supporting the medical device, biotechnology, and pharmaceutical industries. Our qualified physicians and research coordinators bring the same precision and care to research as to every patient interaction.",
   researchPoints: [
-    "Use a separate research section to explain participation, certifications, and study capability in a way that does not distract from core med spa conversion paths.",
-    "Keep research credibility visible through certifications and physician qualifications, but edit raw CV language into shorter, web-friendly summaries.",
-    "If research remains important strategically, it likely deserves its own landing page linked from About rather than occupying most of the About page itself.",
+    "Our facility is equipped for FDA-regulated clinical trials and device studies, supporting the full research lifecycle under certified physician oversight.",
+    "All research activity is conducted under strict Good Clinical Practice (GCP) protocols, ensuring participant safety, data integrity, and regulatory compliance.",
+    "Interested in participating in a clinical study? Contact our research team to learn about current opportunities and eligibility criteria.",
   ],
 } as const;
 
