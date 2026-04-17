@@ -7,26 +7,27 @@ export default function AboutPage() {
 
   return (
     <main className="bg-[var(--color-page)] text-[var(--color-text)]">
-      <section className="relative overflow-hidden border-b border-[var(--color-line)] bg-[linear-gradient(180deg,_#f6fbff_0%,_#edf6ff_48%,_#ffffff_100%)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(24,181,232,0.14),_transparent_30%),radial-gradient(circle_at_85%_12%,_rgba(45,108,192,0.12),_transparent_26%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-12 lg:py-14">
-          <header className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <Link href="/" className="flex items-center gap-4">
-              <Image
-                src={brand.logoUrl}
-                alt={`${brand.name} logo`}
-                width={329}
-                height={85}
-                priority
-                className="h-16 w-auto sm:h-20"
-              />
-              <div>
-                <p className="text-sm uppercase tracking-[0.35em] text-[var(--color-brand)]">
-                  {brand.name}
+      <div className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-white/90 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-6 py-4 sm:px-8 lg:px-12">
+          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <Link href="/" aria-label={brand.name}>
+                <Image
+                  src={brand.logoUrl}
+                  alt={`${brand.name} logo`}
+                  width={1024}
+                  height={1024}
+                  priority
+                  className="h-28 w-auto sm:h-36"
+                />
+              </Link>
+              <div className="hidden md:block">
+                <p className="sr-only">{brand.name}</p>
+                <p className="max-w-xs text-sm leading-6 text-[var(--color-muted)]">
+                  {brand.tagline}
                 </p>
-                <p className="mt-2 text-sm text-[var(--color-muted)]">{brand.tagline}</p>
               </div>
-            </Link>
+            </div>
 
             <nav className="flex flex-wrap items-center gap-3 text-sm">
               <Link className="nav-link" href="/">
@@ -39,31 +40,30 @@ export default function AboutPage() {
                 Call {brand.phoneDisplay}
               </a>
               <a className="button-primary" href={brand.bookingHref} target="_blank" rel="noreferrer">
-                Book on Booksy
+                Book
               </a>
             </nav>
           </header>
+        </div>
+      </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+      <section className="relative overflow-hidden border-b border-[var(--color-line)] bg-[linear-gradient(180deg,_#f6fbff_0%,_#edf6ff_48%,_#ffffff_100%)]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(24,181,232,0.14),_transparent_30%),radial-gradient(circle_at_85%_12%,_rgba(45,108,192,0.12),_transparent_26%)]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-12 lg:py-14">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
             <div>
               <p className="section-kicker">{aboutContent.hero.eyebrow}</p>
               <h1 className="section-title !max-w-none">{aboutContent.hero.title}</h1>
               <p className="section-copy">{aboutContent.hero.body}</p>
             </div>
-            <div className="panel">
-              <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-brand)]">
-                What this page fixes
-              </p>
-              <div className="mt-6 grid gap-3">
-                {aboutContent.highlights.map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-[1.35rem] border border-[var(--color-line)] bg-[var(--color-brand-soft)] px-5 py-4"
-                  >
-                    <p className="text-sm leading-7 text-[var(--color-text)]">{item}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="overflow-hidden rounded-[2rem] border border-[var(--color-line)] bg-white shadow-[0_26px_70px_rgba(45,108,192,0.12)]">
+              <Image
+                src="/photos/team-group.jpg"
+                alt="Mocasa Wellness Center team inside the office"
+                width={2200}
+                height={1467}
+                className="h-auto w-full"
+              />
             </div>
           </div>
         </div>
@@ -85,6 +85,17 @@ export default function AboutPage() {
               <h3 className="font-display text-3xl text-[var(--color-brand-dark)]">{pillar.title}</h3>
               <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">{pillar.body}</p>
             </article>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-3 lg:grid-cols-3">
+          {aboutContent.highlights.map((item) => (
+            <div
+              key={item}
+              className="rounded-[1.35rem] border border-[var(--color-line)] bg-[var(--color-brand-soft)] px-5 py-4"
+            >
+              <p className="text-sm leading-7 text-[var(--color-text)]">{item}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -117,6 +128,36 @@ export default function AboutPage() {
                 </p>
               </article>
             ))}
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+              <Image
+                src="/photos/fillers-provider.jpg"
+                alt="Provider presenting filler treatments in a treatment room"
+                width={2200}
+                height={1467}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+              <Image
+                src="/photos/provider-skincare-1.jpg"
+                alt="Provider with skincare treatment products at Mocasa"
+                width={1467}
+                height={2200}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden rounded-[1.6rem] border border-[var(--color-line)] bg-white shadow-[0_18px_44px_rgba(45,108,192,0.08)]">
+              <Image
+                src="/photos/provider-skincare-2.jpg"
+                alt="Provider presenting skincare treatment options at Mocasa"
+                width={1467}
+                height={2200}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -164,6 +205,17 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-line)] bg-white/95 p-3 shadow-[0_-12px_30px_rgba(45,108,192,0.08)] backdrop-blur md:hidden">
+        <div className="mx-auto flex max-w-7xl gap-3">
+          <a className="button-secondary flex-1" href={brand.phoneHref}>
+            Call
+          </a>
+          <a className="button-primary flex-1" href={brand.bookingHref} target="_blank" rel="noreferrer">
+            Book
+          </a>
+        </div>
+      </div>
     </main>
   );
 }
